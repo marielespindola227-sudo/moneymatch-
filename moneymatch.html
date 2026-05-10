@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoneyMatch — Educación financiera para parejas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #1D9E75;
+      --green-light: #E1F5EE;
+      --green-dark: #0F6E56;
+      --text: #1a1a1a;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #ffffff;
+      --bg-soft: #f9fafb;
+    }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--bg); }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2.5rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 100; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; }
+    .logo-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--green); display: flex; align-items: center; justify-content: center; }
+    .logo-icon svg { width: 18px; height: 18px; fill: white; }
+    .nav-btns { display: flex; gap: 10px; }
+    .btn { padding: 9px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); }
+    .btn-solid { background: var(--green); border: none; color: #fff; }
+    .btn-solid:hover { background: var(--green-dark); }
+
+    /* HERO */
+    .hero { padding: 5rem 2.5rem 4rem; text-align: center; background: linear-gradient(180deg, #f0fdf8 0%, #fff 100%); border-bottom: 1px solid var(--border); }
+    .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--green-light); color: var(--green-dark); font-size: 13px; font-weight: 500; padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 600; line-height: 1.15; max-width: 560px; margin: 0 auto 1.25rem; }
+    .hero h1 em { color: var(--green); font-style: normal; }
+    .hero p { font-size: 17px; color: var(--text-muted); line-height: 1.7; max-width: 440px; margin: 0 auto 2.5rem; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-btns .btn { font-size: 15px; padding: 12px 28px; }
+
+    /* STATS */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-bottom: 1px solid var(--border); }
+    .stat { padding: 2rem; text-align: center; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--green); margin-bottom: 4px; }
+    .stat-lbl { font-size: 14px; color: var(--text-muted); }
+
+    /* SECTIONS */
+    .section { padding: 4rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .section-label { font-size: 12px; color: var(--green); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .section h2 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 600; margin-bottom: 0.75rem; }
+    .section > p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 2rem; max-width: 500px; }
+
+    /* CARDS */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; transition: box-shadow 0.2s; }
+    .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .card-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--green-light); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .card-icon svg { width: 20px; height: 20px; stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .card h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+    /* PLANS */
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .plan { border: 1px solid var(--border); border-radius: 16px; padding: 2rem; background: var(--bg); transition: box-shadow 0.2s; }
+    .plan:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .plan.featured { border: 2px solid var(--green); }
+    .plan-badge { display: inline-block; background: var(--green-light); color: var(--green-dark); font-size: 11px; font-weight: 500; padding: 3px 12px; border-radius: 20px; margin-bottom: 14px; }
+    .plan h3 { font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+    .plan-price { font-family: 'Playfair Display', serif; font-size: 38px; color: var(--green); margin: 10px 0 6px; }
+    .plan-price sup { font-size: 20px; vertical-align: super; }
+    .plan-price span { font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text-muted); font-weight: 400; }
+    .plan > p { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.5; }
+    .plan ul { list-style: none; border-top: 1px solid var(--border); padding-top: 1rem; }
+    .plan ul li { font-size: 13px; color: var(--text-muted); padding: 6px 0; display: flex; align-items: center; gap: 8px; }
+    .plan ul li::before { content: '✓'; color: var(--green); font-weight: 600; }
+
+    /* TESTIMONIALS */
+    .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .testi { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
+    .testi p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: #fff; flex-shrink: 0; }
+    .testi-name { font-size: 13px; font-weight: 500; }
+    .testi-sub { font-size: 12px; color: var(--text-muted); }
+
+    /* CTA */
+    .cta { padding: 5rem 2.5rem; text-align: center; background: linear-gradient(180deg, #f0fdf8 0%, #fff 100%); }
+    .cta h2 { font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 0.75rem; }
+    .cta p { font-size: 15px; color: var(--text-muted); margin-bottom: 2rem; }
+    .cta .btn { font-size: 16px; padding: 14px 36px; }
+
+    /* FOOTER */
+    footer { padding: 1.5rem 2.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    footer p { font-size: 13px; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); }
+    .footer-links a:hover { color: var(--green); }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      nav { padding: 1rem 1.25rem; }
+      .section { padding: 3rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 21C12 21 4 14.5 4 9a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5.5-8 12-8 12z"/></svg>
+    </div>
+    MoneyMatch
+  </div>
+  <div class="nav-btns">
+    <button class="btn btn-outline">Iniciar sesión</button>
+    <button class="btn btn-solid">Comenzar</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21C12 21 4 14.5 4 9a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5.5-8 12-8 12z"/></svg>
+    Para parejas que quieren crecer juntas
+  </div>
+  <h1>Finanzas en pareja, <em>sin peleas</em> ni secretos</h1>
+  <p>MoneyMatch es el programa de educación financiera diseñado especialmente para parejas. Aprendan juntos a ahorrar, invertir y construir su futuro.</p>
+  <div class="hero-btns">
+    <button class="btn btn-solid">Comenzar ahora →</button>
+    <button class="btn btn-outline">Ver el programa</button>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">+1,200</div><div class="stat-lbl">Parejas inscritas</div></div>
+  <div class="stat"><div class="stat-num">94%</div><div class="stat-lbl">Mejoran sus finanzas</div></div>
+  <div class="stat"><div class="stat-num">8 sem.</div><div class="stat-lbl">Programa completo</div></div>
+</div>
+
+<div class="section">
+  <div class="section-label">¿Qué aprenderán?</div>
+  <h2>Un programa pensado para dos</h2>
+  <p>Cada módulo fue diseñado para que lo trabajen juntos, a su ritmo, desde casa.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg></div>
+      <h3>Bases del dinero</h3>
+      <p>Entiendan cómo funciona el dinero y creen su primer presupuesto en pareja.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></div>
+      <h3>Metas compartidas</h3>
+      <p>Definan objetivos financieros comunes: viaje, casa, retiro o fondo de emergencia.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <h3>Inversión básica</h3>
+      <p>Aprendan a hacer crecer su dinero con estrategias simples y seguras.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>Comunicación financiera</h3>
+      <p>Hablen del dinero sin conflictos. Técnicas para tomar decisiones juntos.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Planes</div>
+  <h2>Elige cómo quieren aprender</h2>
+  <p>Sin permanencias. Cancela cuando quieras.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Esencial</h3>
+      <div class="plan-price"><sup>$</sup>10<span>/mes</span></div>
+      <p>Ideal para empezar juntos desde cero.</p>
+      <ul>
+        <li>8 módulos en video</li>
+        <li>Ejercicios en pareja</li>
+        <li>Comunidad privada</li>
+      </ul>
+    </div>
+    <div class="plan featured">
+      <div class="plan-badge">Más popular</div>
+      <h3>Completo</h3>
+      <div class="plan-price"><sup>$</sup>15<span>/mes</span></div>
+      <p>Con sesiones en vivo y seguimiento personalizado.</p>
+      <ul>
+        <li>Todo lo de Esencial</li>
+        <li>Sesiones en vivo</li>
+        <li>Plan financiero personal</li>
+        <li>Soporte directo</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <h3>Premium</h3>
+      <div class="plan-price"><sup>$</sup>20<span>/mes</span></div>
+      <p>Asesoría 1 a 1 con experto financiero certificado.</p>
+      <ul>
+        <li>Todo lo de Completo</li>
+        <li>2 asesorías privadas</li>
+        <li>Revisión de portafolio</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Testimonios</div>
+  <h2>Lo que dicen las parejas</h2>
+  <p>Resultados reales de quienes ya tomaron el programa.</p>
+  <div class="testimonials">
+    <div class="testi">
+      <p>"Llevábamos años peleando por el dinero. MoneyMatch nos dio las herramientas para hablar de finanzas sin tensión."</p>
+      <div class="testi-author"><div class="avatar">LC</div><div><div class="testi-name">Laura & Carlos</div><div class="testi-sub">Casados, 3 años</div></div></div>
+    </div>
+    <div class="testi">
+      <p>"En 2 meses ahorramos más que en todo el año anterior. El módulo de metas compartidas fue clave para nosotros."</p>
+      <div class="testi-author"><div class="avatar">MJ</div><div><div class="testi-name">Mariana & José</div><div class="testi-sub">Pareja, La Paz</div></div></div>
+    </div>
+    <div class="testi">
+      <p>"Pensábamos que invertir era solo para gente rica. MoneyMatch nos demostró que cualquier pareja puede empezar."</p>
+      <div class="testi-author"><div class="avatar">AS</div><div><div class="testi-name">Ana & Sebastián</div><div class="testi-sub">Novios, 1 año</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="cta">
+  <h2>¿Listos para empezar juntos?</h2>
+  <p>Más de 1,200 parejas ya están construyendo su futuro financiero con MoneyMatch.</p>
+  <button class="btn btn-solid">Inscribirse ahora →</button>
+</div>
+
+<footer>
+  <p>© 2026 MoneyMatch. Todos los derechos reservados.</p>
+  <div class="footer-links">
+    <a href="#">Privacidad</a>
+    <a href="#">Términos</a>
+    <a href="#">Contacto</a>
+  </div>
+</footer>
+
+</body>
+</html>
